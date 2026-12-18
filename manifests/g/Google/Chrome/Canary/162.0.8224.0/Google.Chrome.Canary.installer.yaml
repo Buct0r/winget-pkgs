@@ -1,0 +1,50 @@
+# Created with YamlCreate.ps1 Dumplings Mod
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: Google.Chrome.Canary
+PackageVersion: 162.0.8224.0
+InstallerType: exe
+Scope: user
+InstallModes:
+- silent
+InstallerSwitches:
+  Log: --verbose-logging --log-file="<LOGPATH>"
+  Custom: --chrome-sxs --do-not-launch-chrome
+ExpectedReturnCodes:
+- InstallerReturnCode: 60
+  ReturnResponse: installInProgress
+- InstallerReturnCode: 22
+  ReturnResponse: cancelledByUser
+- InstallerReturnCode: 4
+  ReturnResponse: downgrade
+- InstallerReturnCode: 3
+  ReturnResponse: alreadyInstalled
+UpgradeBehavior: install
+Protocols:
+- http
+- https
+- mailto
+- tel
+FileExtensions:
+- htm
+- html
+- pdf
+- shtml
+- svg
+- webp
+- xht
+- xhtml
+ProductCode: Google Chrome SxS
+ReleaseDate: 2026-12-18
+Installers:
+- Architecture: x86
+  InstallerUrl: https://dl.google.com/release2/chrome/pnilzkakyxtmvrq756kskcrphq_162.0.8224.0/162.0.8224.0_chrome_installer_uncompressed.exe
+  InstallerSha256: 7E35F890382D3905D7D33E90FD4E52F2AA82C482B973FFAFB0836795C48AA166
+- Architecture: x64
+  InstallerUrl: https://dl.google.com/release2/chrome/mv2tpwu4jn3akv7edtolnu7nym_162.0.8224.0/162.0.8224.0_chrome_installer_uncompressed.exe
+  InstallerSha256: 508156B97CD51F14800A9C7E1F6F4C147695C67B3341D85F032FB3DA2824E0D0
+- Architecture: arm64
+  InstallerUrl: https://dl.google.com/release2/chrome/advio575gjdgcoi2jvxbzxldntqa_162.0.8224.0/162.0.8224.0_chrome_installer_uncompressed.exe
+  InstallerSha256: BAA1A9D2F40E3B4EAB54D27E97019F1067A1772FA41051ED2EF0F05DFACA15ED
+ManifestType: installer
+ManifestVersion: 1.28.0
